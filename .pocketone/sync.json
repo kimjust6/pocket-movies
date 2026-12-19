@@ -1,8 +1,8 @@
 {
-  "remote": "https://dank-movies-copy.pockethost.io",
+  "remote": "https://dank-movies.pockethost.io",
   "files": {
     "bun.lock": "a9658c8fa93e5974d4e0fc5198e37e450cf38634fba44ed5bb81d12a234be122",
-    "package.json": "4adea15db1922e3396913711179218223b1d9f96d0114687ccccee4ee0ea8b4b",
+    "package.json": "a89f157215986922e835568502e7070039c8ea947cbad30c3491c608a44fd5bd",
     "pb_hooks/lib/auth-plugin.js": "3d4b0f1095b97e4f82bbf552f0f0bb1602d9b724afed982d326e6587cb715021",
     "pb_hooks/lib/common.js": "dc9de369fb80693116536dee18723dac9af52ebddbe21f412de89ae1a5faccfe",
     "pb_hooks/lib/env.js": "6a59731cb955cb86b560d6aa7a33ea4e67492e4abddaaf46f6cf0c4bfa2ba93a",
