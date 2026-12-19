@@ -132,7 +132,7 @@ const authPlugin = (config) => {
         },
 
         onExtendContextApi: ({ api }) => {
-            const pb = () => api.pb();
+            const pb = () => api.pb({ request: api.request });
 
             api.registerWithPassword = (email, password, options) => {
                 api.createUser(email, password, options);
@@ -159,25 +159,47 @@ const authPlugin = (config) => {
             };
 
             api.requestOAuth2Login = (providerName, options) => {
-                const methods = pb().collection(options?.collection ?? "users").listAuthMethods();
-                const { providers } = methods.oauth2;
-                const provider = providers.find((p) => p.name === providerName);
-                if (!provider) throw new Error(`Provider ${providerName} not found`);
+                const collectionName = options?.collection ?? "users";
+                const collection = $app.findCollectionByNameOrId(collectionName);
+                if (!collection || !collection.oauth2 || !collection.oauth2.enabled) {
+                    throw new Error(`OAuth2 is not enabled for collection ${collectionName}`);
+                }
 
-                // Ensure appURL has protocol
-                let appURL = $app.settings().meta.appURL;
+                const providers = collection.oauth2.providers || [];
+                const providerConfig = providers.find((p) => p.name === providerName);
+                if (!providerConfig) throw new Error(`Provider ${providerName} not found`);
+
+                // Ensure appURL has protocol and no trailing slash
+                let appURL = ($app.settings().meta.appURL || '').trim().replace(/\/+$/, '');
                 if (appURL && !appURL.startsWith('http://') && !appURL.startsWith('https://')) {
                     appURL = 'https://' + appURL;
                 }
+                if (!appURL) {
+                    const req = api.request?.event?.request;
+                    if (req && req.host) {
+                        const rawProto =
+                            typeof req.header?.get === 'function'
+                                ? (req.header.get('X-Forwarded-Proto') || '').split(',')[0].trim()
+                                : '';
+                        const isLocal = req.host.startsWith('localhost') || req.host.startsWith('127.0.0.1');
+                        appURL = `${rawProto || (req.tls || !isLocal ? 'https' : 'http')}://${req.host}`;
+                    } else {
+                        appURL = 'http://localhost:8090';
+                    }
+                }
                 const redirectUrl = `${appURL}${options?.redirectPath ?? "/auth/oauth/confirm"}`;
-                const authUrl = provider.authURL + redirectUrl;
+
+                const state = $security.randomString(30);
+                const provider = providerConfig.initProvider();
+                provider.setRedirectURL(redirectUrl);
+                const authUrl = provider.buildAuthURL(state);
 
                 // Store OAuth state in cookie
                 api.response.cookie(options?.cookieName ?? "pp_oauth_state", {
-                    name: provider.name,
-                    state: provider.state,
-                    codeChallenge: provider.codeChallenge,
-                    codeVerifier: provider.codeVerifier,
+                    name: providerName,
+                    state,
+                    codeChallenge: '',
+                    codeVerifier: '',
                     redirectUrl
                 });
 
@@ -188,17 +210,83 @@ const authPlugin = (config) => {
             };
 
             api.signInWithOAuth2 = (state, code, options, _storedProviderInfo) => {
-                const storedProvider = _storedProviderInfo ?? api.request.cookies(options?.cookieName ?? "pp_oauth_state");
+                const storedProvider = _storedProviderInfo ?? safeParseJson(api.request.cookies(options?.cookieName ?? "pp_oauth_state"));
                 if (!storedProvider) throw new Error("No stored provider info found");
                 if (storedProvider.state !== state) throw new Error("State parameters don't match.");
 
-                const authData = pb().collection(options?.collection ?? "users").authWithOAuth2Code(
-                    storedProvider.name,
-                    code,
-                    storedProvider.codeVerifier,
-                    storedProvider.redirectUrl,
-                    { emailVisibility: false }
-                );
+                const collectionName = options?.collection ?? "users";
+                const collection = $app.findCollectionByNameOrId(collectionName);
+                const providers = collection.oauth2?.providers || [];
+                const providerConfig = providers.find((p) => p.name === storedProvider.name);
+                if (!providerConfig) throw new Error(`Provider ${storedProvider.name} not found`);
+
+                const provider = providerConfig.initProvider();
+                provider.setRedirectURL(storedProvider.redirectUrl);
+                const oauthToken = provider.fetchToken(code);
+                const oauth2User = provider.fetchAuthUser(oauthToken);
+
+                let record = null;
+                let externalAuth = null;
+
+                // 1. Look up existing external auth link
+                try {
+                    externalAuth = $app.findFirstExternalAuthByExpr(
+                        $dbx.hashExp({
+                            collectionRef: collection.id,
+                            provider: storedProvider.name,
+                            providerId: oauth2User.id
+                        })
+                    );
+                    if (externalAuth) {
+                        record = $app.findRecordById(collection.id, externalAuth.recordRef());
+                    }
+                } catch (e) {
+                    // Not linked yet
+                }
+
+                // 2. Fall back to matching existing user by verified email
+                if (!record && oauth2User.email) {
+                    try {
+                        record = $app.findAuthRecordByEmail(collection.id, oauth2User.email);
+                    } catch (e) {
+                        // No existing user with this email
+                    }
+                }
+
+                // 3. Create new auth record if needed
+                if (!record) {
+                    record = new Record(collection);
+                    if (oauth2User.email) {
+                        record.setEmail(oauth2User.email);
+                        record.setVerified(true);
+                    }
+                    record.setEmailVisibility(false);
+                    record.setRandomPassword();
+                    const mapped = collection.oauth2?.mappedFields;
+                    if (mapped?.name && oauth2User.name) {
+                        record.set(mapped.name, oauth2User.name);
+                    }
+                    if (mapped?.username && oauth2User.username) {
+                        record.set(mapped.username, oauth2User.username);
+                    }
+                    $app.save(record);
+                }
+
+                // 4. Link external auth if not already linked
+                if (!externalAuth) {
+                    const extAuthCollection = $app.findCollectionByNameOrId("_externalAuths");
+                    const newExtAuth = new Record(extAuthCollection);
+                    newExtAuth.set("collectionRef", collection.id);
+                    newExtAuth.set("recordRef", record.id);
+                    newExtAuth.set("provider", storedProvider.name);
+                    newExtAuth.set("providerId", oauth2User.id);
+                    $app.save(newExtAuth);
+                }
+
+                const authData = {
+                    record,
+                    token: record.newAuthToken()
+                };
                 api.signIn(authData);
                 return authData;
             };

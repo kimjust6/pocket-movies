@@ -3,7 +3,7 @@
   "files": {
     "bun.lock": "a9658c8fa93e5974d4e0fc5198e37e450cf38634fba44ed5bb81d12a234be122",
     "package.json": "a89f157215986922e835568502e7070039c8ea947cbad30c3491c608a44fd5bd",
-    "pb_hooks/lib/auth-plugin.js": "3d4b0f1095b97e4f82bbf552f0f0bb1602d9b724afed982d326e6587cb715021",
+    "pb_hooks/lib/auth-plugin.js": "c826a4f3955ea922c836a6774f0ac4972233619fc9aac14486c3e09c952f078b",
     "pb_hooks/lib/common.js": "dc9de369fb80693116536dee18723dac9af52ebddbe21f412de89ae1a5faccfe",
     "pb_hooks/lib/env.js": "6a59731cb955cb86b560d6aa7a33ea4e67492e4abddaaf46f6cf0c4bfa2ba93a",
     "pb_hooks/lib/js-sdk-plugin.js": "70a493f273201877947a81f4d7ce16a2fe901b1fd2c7787e6281592185fafb25",
@@ -68,7 +68,7 @@
     "pb_hooks/pages/auth/oauth/redirect/index.ejs": "9084182779cfb8b99bc9b40e9b917d362712ebac609272b4edef2244a7948800",
     "pb_hooks/pages/login/+layout.ejs": "3f0ad76b3129f5713f1d8509924315e2957ee044a24b249653423f288fbae161",
     "pb_hooks/pages/login/+load.js": "3487104e6231ebc5ce1206b51ec88fac9c56a0acf1b371ad2694649fd99b39a4",
-    "pb_hooks/pages/login/index.ejs": "a5ba79a06e9012ebfc7a779d09b0a75199019e814ff9ad4630070e7e2e08dd87",
+    "pb_hooks/pages/login/index.ejs": "a53f144aac2c840f173956c08f7d006b66e87582d10f77177cdfb7ffa0d09e88",
     "pb_hooks/pages/pagenotfound.ejs": "a71739176b8424f57581fda1e5fe78044e1e28e78f8ccb746d5c65cdec759d15",
     "pb_hooks/pages/register/+layout.ejs": "3f0ad76b3129f5713f1d8509924315e2957ee044a24b249653423f288fbae161",
     "pb_hooks/pages/register/+load.js": "1aa110eb5c9bcc6e908551b329837d3a286cc0cc573ec0ae50b37348e09611c2",
