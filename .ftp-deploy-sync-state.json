@@ -1,7 +1,7 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1790560329926,
+    "generatedTime": 1797660614716,
     "data": [
         {
             "type": "file",
@@ -74,8 +74,14 @@
         {
             "type": "file",
             "name": "pb_public/css/app.css",
-            "size": 187672,
-            "hash": "57acedc0df9f40217988bf42f933549c08594a92fa01a8641e964405caf3f431"
+            "size": 208827,
+            "hash": "4f4b0c27ecd994cb15d968199c25e8590459bf17a9f9beceffa190414f2e1132"
+        },
+        {
+            "type": "file",
+            "name": "pb_migrations/1795000000_set_logs_retention_30.js",
+            "size": 549,
+            "hash": "433642185dbbef3824765038b3be19c7cc2f62ffe69706fb87ab009e3ab0b26f"
         },
         {
             "type": "file",
@@ -508,14 +514,14 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/app.tailwind.css",
-            "size": 8958,
-            "hash": "b7ab01a0e28f07175a28682fe93f581014cfb93257c2350baaf69171357306eb"
+            "size": 7247,
+            "hash": "935e742dd75c641bc67f84d64bdd64123172ca5b613467c5611d8201a3d9fbf2"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/app.css",
-            "size": 197787,
-            "hash": "3da7eea26a1e83892ecc1fcec3d253fa46410961da53b157d6f6729322f5af34"
+            "size": 208827,
+            "hash": "4f4b0c27ecd994cb15d968199c25e8590459bf17a9f9beceffa190414f2e1132"
         },
         {
             "type": "folder",
@@ -670,8 +676,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/_private/shell-data.js",
-            "size": 1536,
-            "hash": "365aef3d0032ba37ef4e04f39fcfa2216d9cb566e31b6a3f953915524f2d67a4"
+            "size": 1618,
+            "hash": "9fb577b4568dbf057a93f10a6994cb75ab4715279182160b2500a376507a7882"
         },
         {
             "type": "file",
@@ -700,20 +706,20 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/_private/header.ejs",
-            "size": 16208,
-            "hash": "32c0cc4debf93cd7eb68657ef4f9b5b6b40afe0c2ab198383d9c1f84c91a86fe"
+            "size": 16304,
+            "hash": "8770b1fd2440a509301fe1ebe3e26bb9e3460c89254e5966da8bb827ea116bb7"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/_private/head.ejs",
-            "size": 1788,
-            "hash": "a558b2911cc459aa9b29e70c47dd6575f917969aa9f6272dce572a7fa5682faf"
+            "size": 1656,
+            "hash": "ff79c0fd57b590f020f5d18b0a1b04479d56cddce4b8e129e1f0e14c5ae0b846"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/_private/footer.ejs",
-            "size": 420,
-            "hash": "7d8ae3faec46e6bede970953b6eb86cfde2b2f153c6706599964a5601d69cea2"
+            "size": 442,
+            "hash": "263b14011a0e3c22d02c3eee6415c5575bd3bf0588f297ba3d0ede3a1e413ce7"
         },
         {
             "type": "file",
@@ -742,8 +748,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/_private/custom-styles.ejs",
-            "size": 1406,
-            "hash": "131b23d281edcecbf3e0c9a058e2d67465d7ea6988034ed41e50e873e38d27e4"
+            "size": 1187,
+            "hash": "8bc37e155e6f0a1d7376844360f58f5f88e43541662332b4319933570fa1a184"
         },
         {
             "type": "file",
@@ -763,6 +769,10 @@
         },
         {
             "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews"
+        },
+        {
+            "type": "folder",
             "name": "pb_hooks/pages/(navbarlayout)/profile"
         },
         {
@@ -772,8 +782,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/index.ejs",
-            "size": 30303,
-            "hash": "562d2927bcfd8b21c4a4129e5a5e8bbb67df12f00fd3c199b3c495e4e797fd82"
+            "size": 30806,
+            "hash": "d50a879d39a0fc458fa01f1466970c474ebe65aba138c6710c5c1682fc68c600"
         },
         {
             "type": "file",
@@ -796,8 +806,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/watchlists/index.ejs",
-            "size": 41066,
-            "hash": "26590f3922bbef10075014bcee81955fe31125f521b36ce27354cabe2ed6a12e"
+            "size": 41083,
+            "hash": "973956d2eb003f8c8a54dd623d3a94ba8769f3db4b3e8b71cd39a9ff9890b8ab"
         },
         {
             "type": "folder",
@@ -837,6 +847,34 @@
         },
         {
             "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews/index.ejs",
+            "size": 29860,
+            "hash": "6429db894b61e9ec3e1954d65311e0800d819d9950c49700e45634d0cc10d5de"
+        },
+        {
+            "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews/[id]"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews/+load.js",
+            "size": 2222,
+            "hash": "1fc2df5a1d67ec97312c03aa2400e8f8a1d16003ab11ce71d73722f0b185a189"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews/[id]/index.ejs",
+            "size": 21434,
+            "hash": "5def643438510c47656c07bce096e2a5805c3f6aa021e719e1d4fc376b4b0c8c"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/reviews/[id]/+load.js",
+            "size": 776,
+            "hash": "0da5866ff49202b4cc45b939bc0c90152390331c2fb01a5effb93f0840c92efc"
+        },
+        {
+            "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/profile/index.ejs",
             "size": 7770,
             "hash": "a1818a05d28842518a66231beb8fcfb521edee73ee4094dea0a477db82cb5dc7"
@@ -846,10 +884,18 @@
             "name": "pb_hooks/pages/(navbarlayout)/profile/edit"
         },
         {
+            "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[id]"
+        },
+        {
+            "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[handle]"
+        },
+        {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/profile/+load.js",
-            "size": 1274,
-            "hash": "7f75ad018459e036c5f1a2041a3fed79c95ee2041a6e9746b32475139e89bd23"
+            "size": 594,
+            "hash": "63cf3b4e699125354d7ed6db02fce9dead98e6719fe99835b411a8e0f4e9468b"
         },
         {
             "type": "file",
@@ -864,6 +910,34 @@
             "hash": "cb0e3abd43502f30cac759fa2d71bc2c2d96b8ee600ade0c02b6909c6f499392"
         },
         {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[id]/index.ejs",
+            "size": 209,
+            "hash": "de371c86ca3272500ef83e9e2be5debf1b7f4c76f154680e5612328932adb405"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[id]/+load.js",
+            "size": 2586,
+            "hash": "c6f71f7a0ecf4b2db12cb5a17cf4ee552c1ad4773086c004167042374d74f158"
+        },
+        {
+            "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[handle]/[id]"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[handle]/[id]/index.ejs",
+            "size": 19175,
+            "hash": "17c7a6195fce80a260c72c2e096b4404f62daaf2abacb0e50fe826b38b9b4fce"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/profile/[handle]/[id]/+load.js",
+            "size": 5002,
+            "hash": "2d942f72c144327d65f5f333a2da581b4f5830104a46bc3c74b36b2a965f024f"
+        },
+        {
             "type": "folder",
             "name": "pb_hooks/pages/(navbarlayout)/movies/search"
         },
@@ -874,8 +948,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/movies/search/index.ejs",
-            "size": 30826,
-            "hash": "50917c2a8b99d872a3a50a40c19df3fe36f567b6088c38bb617b20e33b0b9264"
+            "size": 30843,
+            "hash": "7c101cc1f2c7582dd753a266e34e9e6b51a707d93ca6b695591bd4b8a796b3db"
         },
         {
             "type": "file",
@@ -886,14 +960,14 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/movies/[id]/index.ejs",
-            "size": 23751,
-            "hash": "a820a51cdbfab3b3471e7e37f9cab34a8c6e16b454947725e910539a13e57a23"
+            "size": 33491,
+            "hash": "843133d9125e384bcaa82acd0cfc661c96285eedd7ea06b7e50e433a4cd9e181"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/movies/[id]/+load.js",
-            "size": 3724,
-            "hash": "696d6325a01e5538bb37a11b8a69faaaaf0730a29599925209ea8207c80f3efa"
+            "size": 4097,
+            "hash": "c9bf81f419ad0fa7e7b58dae8d886fdc6192cb72d703cfd244f981ba8224a659"
         },
         {
             "type": "file",
@@ -922,14 +996,14 @@
         {
             "type": "file",
             "name": "pb_hooks/lib/env.js",
-            "size": 3987,
-            "hash": "4666a59ae050e48a121b0d77bc9799209ca2e5c81c034a80420fa7c305bb1729"
+            "size": 4456,
+            "hash": "6a59731cb955cb86b560d6aa7a33ea4e67492e4abddaaf46f6cf0c4bfa2ba93a"
         },
         {
             "type": "file",
             "name": "pb_hooks/lib/common.js",
-            "size": 38904,
-            "hash": "1ce3027e63ba3165157743ae205495b56ce60fea906254ca0796198ad4124ea9"
+            "size": 56208,
+            "hash": "dc9de369fb80693116536dee18723dac9af52ebddbe21f412de89ae1a5faccfe"
         }
     ]
 }
