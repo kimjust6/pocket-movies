@@ -1,13 +1,13 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1797660614716,
+    "generatedTime": 1797661692407,
     "data": [
         {
             "type": "file",
             "name": "package.json",
-            "size": 1671,
-            "hash": "cc41e5799f693d0f0b26ee7ba3c7b259caa83c4d5826c0af5cfd0f922856aab8"
+            "size": 1676,
+            "hash": "f430006dab06b15af96715f3172827866eee769fcf8c2669ba83fd96b3c97ce5"
         },
         {
             "type": "file",
@@ -534,8 +534,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/+config.js",
-            "size": 8774,
-            "hash": "c2be4d2db309a12eefda0d9a263b22803c9a1117e400d980fafa51b84d811b84"
+            "size": 507,
+            "hash": "a44131e3f4ee2502db4d6453134220e50d901a945037b08897f257440fbf4340"
         },
         {
             "type": "folder",
@@ -1004,6 +1004,12 @@
             "name": "pb_hooks/lib/common.js",
             "size": 56208,
             "hash": "dc9de369fb80693116536dee18723dac9af52ebddbe21f412de89ae1a5faccfe"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/lib/auth-plugin.js",
+            "size": 8338,
+            "hash": "3d4b0f1095b97e4f82bbf552f0f0bb1602d9b724afed982d326e6587cb715021"
         }
     ]
 }
